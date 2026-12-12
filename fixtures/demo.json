@@ -1,0 +1,872 @@
+[
+  {
+    "action": "open-evidence-shelf",
+    "data": {
+      "shelf": "reading-room",
+      "clock": 10
+    },
+    "expect": {
+      "clock": 10
+    }
+  },
+  {
+    "action": "register-audience",
+    "data": {
+      "shelf": "reading-room",
+      "actor": "lead-reader",
+      "expected_epoch": 0,
+      "expires": 80,
+      "role": "editor",
+      "channels": [
+        "production-desk"
+      ],
+      "scopes": [
+        "published"
+      ],
+      "sponsor": "none"
+    },
+    "expect": {
+      "epoch": 1
+    }
+  },
+  {
+    "action": "stage-paper-proof-edition",
+    "data": {
+      "shelf": "reading-room",
+      "edition": "morning-edition",
+      "expected_generation": 0,
+      "rows": [
+        {
+          "operation": "upsert",
+          "scope": "published",
+          "starts": 10,
+          "until": 100,
+          "document": "bulletin-1",
+          "record": {
+            "heading": "第 31 期纸批合同附件",
+            "quotation": "纸批需 3 个样本，克重 94 至不足 108，厚度 95 至不足 120 微米。",
+            "press": "maple-print",
+            "title": "canal-journal",
+            "issue": "issue-31",
+            "lot": "linen-420",
+            "kind": "contract",
+            "details": {
+              "gsm": [
+                94,
+                108
+              ],
+              "caliper_um": [
+                95,
+                120
+              ],
+              "min_samples": 3,
+              "grade": "production-proof"
+            }
+          }
+        },
+        {
+          "operation": "upsert",
+          "scope": "published",
+          "starts": 10,
+          "until": 100,
+          "document": "bulletin-2",
+          "record": {
+            "heading": "第 3 次配对重测",
+            "quotation": "纸样 S1/S2/S3 的厚度逐项登记为 108、112、115 微米。",
+            "press": "maple-print",
+            "title": "canal-journal",
+            "issue": "issue-31",
+            "lot": "linen-420",
+            "kind": "measurement",
+            "details": {
+              "retest": 3,
+              "pairs": [
+                {
+                  "sample": "S1",
+                  "gsm": 98,
+                  "caliper_um": 108
+                },
+                {
+                  "sample": "S2",
+                  "gsm": 101,
+                  "caliper_um": 112
+                },
+                {
+                  "sample": "S3",
+                  "gsm": 100,
+                  "caliper_um": 115
+                }
+              ]
+            }
+          }
+        },
+        {
+          "operation": "upsert",
+          "scope": "published",
+          "starts": 10,
+          "until": 100,
+          "document": "bulletin-3",
+          "record": {
+            "heading": "第 3 次签批",
+            "quotation": "版务审核人同意用于本刊生产印样。",
+            "press": "maple-print",
+            "title": "canal-journal",
+            "issue": "issue-31",
+            "lot": "linen-420",
+            "kind": "signoff",
+            "details": {
+              "retest": 3,
+              "grade": "production-proof",
+              "reviewer": "proof-editor"
+            }
+          }
+        },
+        {
+          "operation": "upsert",
+          "scope": "published",
+          "starts": 10,
+          "until": 100,
+          "document": "damaged-import",
+          "record": {
+            "heading": "第 31 期纸批合同附件",
+            "quotation": "纸批需 3 个样本，克重 94 至不足 108，厚度 95 至不足 120 微米。",
+            "press": "maple-print",
+            "title": "canal-journal",
+            "issue": "issue-31",
+            "lot": "linen-420",
+            "kind": "contract",
+            "details": {
+              "gsm": [
+                108,
+                94
+              ],
+              "caliper_um": [
+                95,
+                120
+              ],
+              "min_samples": 3,
+              "grade": "production-proof"
+            }
+          }
+        }
+      ]
+    },
+    "expect": {
+      "accepted": 3,
+      "rejected": [
+        {
+          "row": 4,
+          "reason": "invalid_change"
+        }
+      ]
+    }
+  },
+  {
+    "action": "stage-paper-proof-edition",
+    "data": {
+      "shelf": "reading-room",
+      "edition": "morning-edition",
+      "expected_generation": 0,
+      "rows": [
+        {
+          "operation": "upsert",
+          "scope": "published",
+          "starts": 10,
+          "until": 100,
+          "document": "bulletin-1",
+          "record": {
+            "heading": "第 31 期纸批合同附件",
+            "quotation": "纸批需 3 个样本，克重 94 至不足 108，厚度 95 至不足 120 微米。",
+            "press": "maple-print",
+            "title": "canal-journal",
+            "issue": "issue-31",
+            "lot": "linen-420",
+            "kind": "contract",
+            "details": {
+              "gsm": [
+                94,
+                108
+              ],
+              "caliper_um": [
+                95,
+                120
+              ],
+              "min_samples": 3,
+              "grade": "production-proof"
+            }
+          }
+        },
+        {
+          "operation": "upsert",
+          "scope": "published",
+          "starts": 10,
+          "until": 100,
+          "document": "bulletin-2",
+          "record": {
+            "heading": "第 3 次配对重测",
+            "quotation": "纸样 S1/S2/S3 的厚度逐项登记为 108、112、115 微米。",
+            "press": "maple-print",
+            "title": "canal-journal",
+            "issue": "issue-31",
+            "lot": "linen-420",
+            "kind": "measurement",
+            "details": {
+              "retest": 3,
+              "pairs": [
+                {
+                  "sample": "S1",
+                  "gsm": 98,
+                  "caliper_um": 108
+                },
+                {
+                  "sample": "S2",
+                  "gsm": 101,
+                  "caliper_um": 112
+                },
+                {
+                  "sample": "S3",
+                  "gsm": 100,
+                  "caliper_um": 115
+                }
+              ]
+            }
+          }
+        },
+        {
+          "operation": "upsert",
+          "scope": "published",
+          "starts": 10,
+          "until": 100,
+          "document": "bulletin-3",
+          "record": {
+            "heading": "第 3 次签批",
+            "quotation": "版务审核人同意用于本刊生产印样。",
+            "press": "maple-print",
+            "title": "canal-journal",
+            "issue": "issue-31",
+            "lot": "linen-420",
+            "kind": "signoff",
+            "details": {
+              "retest": 3,
+              "grade": "production-proof",
+              "reviewer": "proof-editor"
+            }
+          }
+        },
+        {
+          "operation": "upsert",
+          "scope": "published",
+          "starts": 10,
+          "until": 100,
+          "document": "damaged-import",
+          "record": {
+            "heading": "第 31 期纸批合同附件",
+            "quotation": "纸批需 3 个样本，克重 94 至不足 108，厚度 95 至不足 120 微米。",
+            "press": "maple-print",
+            "title": "canal-journal",
+            "issue": "issue-31",
+            "lot": "linen-420",
+            "kind": "contract",
+            "details": {
+              "gsm": [
+                108,
+                94
+              ],
+              "caliper_um": [
+                95,
+                120
+              ],
+              "min_samples": 3,
+              "grade": "production-proof"
+            }
+          }
+        }
+      ]
+    },
+    "expect": {
+      "replayed": true
+    }
+  },
+  {
+    "action": "publish-paper-proof-edition",
+    "data": {
+      "shelf": "reading-room",
+      "edition": "morning-edition",
+      "expected_generation": 0
+    },
+    "expect": {
+      "generation": 1
+    }
+  },
+  {
+    "action": "decide-paper-equivalence",
+    "data": {
+      "shelf": "reading-room",
+      "actor": "lead-reader",
+      "channel": "production-desk",
+      "query": {
+        "words": "重测 克重 厚度",
+        "press": "maple-print",
+        "title": "canal-journal",
+        "issue": "issue-31",
+        "lot": "linen-420",
+        "requested_grade": "production-proof"
+      }
+    },
+    "expect": {
+      "decision": {
+        "state": "paper_release_ready",
+        "issuable": true,
+        "lot": "linen-420",
+        "retest": 3,
+        "grade": "production-proof",
+        "diagnostic": {
+          "metric": "paired-paper-retest-equivalence",
+          "expected": {
+            "minimum_pairs": 3,
+            "gsm_band": [
+              94,
+              108
+            ],
+            "caliper_band_um": [
+              95,
+              120
+            ],
+            "required_grade": "production-proof",
+            "minimum_reviewers": 1
+          },
+          "observed": {
+            "pairs": 3,
+            "duplicate_pairs": 0,
+            "out_of_band": [],
+            "qualified_reviewers": 1
+          },
+          "failed": []
+        }
+      },
+      "edition": "morning-edition"
+    }
+  },
+  {
+    "action": "open-paper-proof-question",
+    "data": {
+      "shelf": "reading-room",
+      "actor": "lead-reader",
+      "channel": "production-desk",
+      "query": {
+        "words": "重测 克重 厚度",
+        "press": "maple-print",
+        "title": "canal-journal",
+        "issue": "issue-31",
+        "lot": "linen-420",
+        "requested_grade": "production-proof"
+      },
+      "file": "counter-question-12"
+    },
+    "expect": {
+      "turn": 1,
+      "decision": {
+        "state": "paper_release_ready",
+        "issuable": true,
+        "lot": "linen-420",
+        "retest": 3,
+        "grade": "production-proof",
+        "diagnostic": {
+          "metric": "paired-paper-retest-equivalence",
+          "expected": {
+            "minimum_pairs": 3,
+            "gsm_band": [
+              94,
+              108
+            ],
+            "caliper_band_um": [
+              95,
+              120
+            ],
+            "required_grade": "production-proof",
+            "minimum_reviewers": 1
+          },
+          "observed": {
+            "pairs": 3,
+            "duplicate_pairs": 0,
+            "out_of_band": [],
+            "qualified_reviewers": 1
+          },
+          "failed": []
+        }
+      }
+    }
+  },
+  {
+    "action": "prepare-evidence-copy",
+    "data": {
+      "file": "counter-question-12",
+      "actor": "lead-reader",
+      "copy": "receipt-12",
+      "turn": 1
+    },
+    "expect": {
+      "status": "pending"
+    }
+  },
+  {
+    "action": "issue-evidence-copy",
+    "data": {
+      "file": "counter-question-12",
+      "actor": "lead-reader",
+      "copy": "receipt-12"
+    },
+    "expect": {
+      "status": "issued"
+    }
+  },
+  {
+    "action": "stage-paper-proof-edition",
+    "data": {
+      "shelf": "reading-room",
+      "edition": "afternoon-edition",
+      "expected_generation": 1,
+      "rows": [
+        {
+          "operation": "upsert",
+          "scope": "published",
+          "starts": 10,
+          "until": 100,
+          "document": "bulletin-2",
+          "record": {
+            "heading": "第 3 次配对重测",
+            "quotation": "纸样 S2 的本次记录值为 125 微米。",
+            "press": "maple-print",
+            "title": "canal-journal",
+            "issue": "issue-31",
+            "lot": "linen-420",
+            "kind": "measurement",
+            "details": {
+              "retest": 3,
+              "pairs": [
+                {
+                  "sample": "S1",
+                  "gsm": 98,
+                  "caliper_um": 108
+                },
+                {
+                  "sample": "S2",
+                  "gsm": 101,
+                  "caliper_um": 125
+                },
+                {
+                  "sample": "S3",
+                  "gsm": 100,
+                  "caliper_um": 115
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    "expect": {
+      "accepted": 1
+    }
+  },
+  {
+    "action": "decide-paper-equivalence",
+    "data": {
+      "shelf": "reading-room",
+      "actor": "lead-reader",
+      "channel": "production-desk",
+      "query": {
+        "words": "重测 克重 厚度",
+        "press": "maple-print",
+        "title": "canal-journal",
+        "issue": "issue-31",
+        "lot": "linen-420",
+        "requested_grade": "production-proof"
+      }
+    },
+    "expect": {
+      "decision": {
+        "state": "paper_release_ready",
+        "issuable": true,
+        "lot": "linen-420",
+        "retest": 3,
+        "grade": "production-proof",
+        "diagnostic": {
+          "metric": "paired-paper-retest-equivalence",
+          "expected": {
+            "minimum_pairs": 3,
+            "gsm_band": [
+              94,
+              108
+            ],
+            "caliper_band_um": [
+              95,
+              120
+            ],
+            "required_grade": "production-proof",
+            "minimum_reviewers": 1
+          },
+          "observed": {
+            "pairs": 3,
+            "duplicate_pairs": 0,
+            "out_of_band": [],
+            "qualified_reviewers": 1
+          },
+          "failed": []
+        }
+      },
+      "generation": 1
+    }
+  },
+  {
+    "action": "publish-paper-proof-edition",
+    "data": {
+      "shelf": "reading-room",
+      "edition": "afternoon-edition",
+      "expected_generation": 1
+    },
+    "expect": {
+      "generation": 2
+    }
+  },
+  {
+    "action": "read-current-evidence",
+    "data": {
+      "file": "counter-question-12",
+      "actor": "lead-reader",
+      "turn": 1
+    },
+    "expect": {
+      "changed": true,
+      "decision": {
+        "state": "paper_equivalence_hold",
+        "issuable": false,
+        "retest": 3,
+        "diagnostic": {
+          "metric": "paired-paper-retest-equivalence",
+          "expected": {
+            "minimum_pairs": 3,
+            "gsm_band": [
+              94,
+              108
+            ],
+            "caliper_band_um": [
+              95,
+              120
+            ],
+            "required_grade": "production-proof",
+            "minimum_reviewers": 1
+          },
+          "observed": {
+            "pairs": 3,
+            "duplicate_pairs": 0,
+            "out_of_band": [
+              "S2"
+            ],
+            "qualified_reviewers": 1
+          },
+          "failed": [
+            "paired_tolerances"
+          ]
+        }
+      }
+    }
+  },
+  {
+    "action": "issue-evidence-copy",
+    "data": {
+      "file": "counter-question-12",
+      "actor": "lead-reader",
+      "copy": "receipt-12"
+    },
+    "error": 410
+  },
+  {
+    "action": "diagnose-paper-paired-retest",
+    "data": {
+      "shelf": "reading-room",
+      "actor": "lead-reader",
+      "channel": "production-desk",
+      "query": {
+        "words": "重测 克重 厚度",
+        "press": "maple-print",
+        "title": "canal-journal",
+        "issue": "issue-31",
+        "lot": "linen-420",
+        "requested_grade": "production-proof"
+      }
+    },
+    "expect": {
+      "diagnostic": {
+        "metric": "paired-paper-retest-equivalence",
+        "expected": {
+          "minimum_pairs": 3,
+          "gsm_band": [
+            94,
+            108
+          ],
+          "caliper_band_um": [
+            95,
+            120
+          ],
+          "required_grade": "production-proof",
+          "minimum_reviewers": 1
+        },
+        "observed": {
+          "pairs": 3,
+          "duplicate_pairs": 0,
+          "out_of_band": [
+            "S2"
+          ],
+          "qualified_reviewers": 1
+        },
+        "failed": [
+          "paired_tolerances"
+        ]
+      },
+      "issuable": false
+    }
+  },
+  {
+    "action": "record-evidence-diagnostic",
+    "data": {
+      "file": "counter-question-12",
+      "actor": "lead-reader",
+      "turn": 1,
+      "check": "reference-reconciliation"
+    },
+    "expect": {
+      "diagnostic": {
+        "metric": "paired-paper-retest-equivalence",
+        "expected": {
+          "minimum_pairs": 3,
+          "gsm_band": [
+            94,
+            108
+          ],
+          "caliper_band_um": [
+            95,
+            120
+          ],
+          "required_grade": "production-proof",
+          "minimum_reviewers": 1
+        },
+        "observed": {
+          "pairs": 3,
+          "duplicate_pairs": 0,
+          "out_of_band": [
+            "S2"
+          ],
+          "qualified_reviewers": 1
+        },
+        "failed": [
+          "paired_tolerances"
+        ]
+      },
+      "issuable": false
+    }
+  },
+  {
+    "action": "stage-paper-proof-edition",
+    "data": {
+      "shelf": "reading-room",
+      "edition": "verified-edition",
+      "expected_generation": 2,
+      "rows": [
+        {
+          "operation": "upsert",
+          "scope": "published",
+          "starts": 10,
+          "until": 100,
+          "document": "bulletin-2",
+          "record": {
+            "heading": "第 3 次配对重测",
+            "quotation": "实验室按配对编号复测，S2 厚度确认为 112 微米。",
+            "press": "maple-print",
+            "title": "canal-journal",
+            "issue": "issue-31",
+            "lot": "linen-420",
+            "kind": "measurement",
+            "details": {
+              "retest": 3,
+              "pairs": [
+                {
+                  "sample": "S1",
+                  "gsm": 98,
+                  "caliper_um": 108
+                },
+                {
+                  "sample": "S2",
+                  "gsm": 101,
+                  "caliper_um": 112
+                },
+                {
+                  "sample": "S3",
+                  "gsm": 100,
+                  "caliper_um": 115
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    "expect": {
+      "accepted": 1
+    }
+  },
+  {
+    "action": "publish-paper-proof-edition",
+    "data": {
+      "shelf": "reading-room",
+      "edition": "verified-edition",
+      "expected_generation": 2
+    },
+    "expect": {
+      "generation": 3
+    }
+  },
+  {
+    "action": "record-evidence-diagnostic",
+    "data": {
+      "file": "counter-question-12",
+      "actor": "lead-reader",
+      "turn": 1,
+      "check": "reference-reconciliation"
+    },
+    "expect": {
+      "diagnostic": {
+        "metric": "paired-paper-retest-equivalence",
+        "expected": {
+          "minimum_pairs": 3,
+          "gsm_band": [
+            94,
+            108
+          ],
+          "caliper_band_um": [
+            95,
+            120
+          ],
+          "required_grade": "production-proof",
+          "minimum_reviewers": 1
+        },
+        "observed": {
+          "pairs": 3,
+          "duplicate_pairs": 0,
+          "out_of_band": [],
+          "qualified_reviewers": 1
+        },
+        "failed": []
+      },
+      "issuable": true
+    }
+  },
+  {
+    "action": "diagnostic-run-history",
+    "data": {
+      "file": "counter-question-12",
+      "actor": "lead-reader",
+      "check": "reference-reconciliation"
+    },
+    "expect": {
+      "runs": [
+        {
+          "generation": 3,
+          "state": "paper_release_ready"
+        },
+        {
+          "generation": 2,
+          "state": "paper_equivalence_hold"
+        }
+      ]
+    }
+  },
+  {
+    "action": "refine-evidence-question",
+    "data": {
+      "file": "counter-question-12",
+      "actor": "lead-reader",
+      "expected_turn": 1,
+      "change": {
+        "words": "精确引用"
+      }
+    },
+    "expect": {
+      "turn": 2,
+      "decision": {
+        "state": "paper_release_ready",
+        "issuable": true,
+        "lot": "linen-420",
+        "retest": 3,
+        "grade": "production-proof",
+        "diagnostic": {
+          "metric": "paired-paper-retest-equivalence",
+          "expected": {
+            "minimum_pairs": 3,
+            "gsm_band": [
+              94,
+              108
+            ],
+            "caliper_band_um": [
+              95,
+              120
+            ],
+            "required_grade": "production-proof",
+            "minimum_reviewers": 1
+          },
+          "observed": {
+            "pairs": 3,
+            "duplicate_pairs": 0,
+            "out_of_band": [],
+            "qualified_reviewers": 1
+          },
+          "failed": []
+        }
+      }
+    }
+  },
+  {
+    "action": "prepare-evidence-copy",
+    "data": {
+      "file": "counter-question-12",
+      "actor": "lead-reader",
+      "copy": "verified-copy",
+      "turn": 2
+    },
+    "expect": {
+      "status": "pending"
+    }
+  },
+  {
+    "action": "issue-evidence-copy",
+    "data": {
+      "file": "counter-question-12",
+      "actor": "lead-reader",
+      "copy": "verified-copy"
+    },
+    "expect": {
+      "status": "issued",
+      "edition": "verified-edition"
+    }
+  },
+  {
+    "action": "revoke-audience",
+    "data": {
+      "shelf": "reading-room",
+      "actor": "lead-reader",
+      "expected_epoch": 1
+    },
+    "expect": {
+      "epoch": 2
+    }
+  },
+  {
+    "action": "read-current-evidence",
+    "data": {
+      "file": "counter-question-12",
+      "actor": "lead-reader",
+      "turn": 1
+    },
+    "error": 403
+  }
+]

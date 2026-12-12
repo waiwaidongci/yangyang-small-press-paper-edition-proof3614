@@ -1,0 +1,325 @@
+@base = http://127.0.0.1:19918
+
+GET {{base}}/health
+
+###
+
+GET {{base}}/v1/actions
+
+###
+
+# 1. Expected HTTP 200
+POST {{base}}/v1/actions/open-evidence-shelf
+Content-Type: application/json
+
+{
+  "shelf": "reading-room",
+  "clock": 10
+}
+
+###
+
+# 2. Expected HTTP 200
+POST {{base}}/v1/actions/register-audience
+Content-Type: application/json
+
+{
+  "shelf": "reading-room",
+  "actor": "lead-reader",
+  "expected_epoch": 0,
+  "expires": 80,
+  "role": "editor",
+  "channels": [
+    "production-desk"
+  ],
+  "scopes": [
+    "published"
+  ],
+  "sponsor": "none"
+}
+
+###
+
+# 3. Expected HTTP 200
+POST {{base}}/v1/actions/stage-paper-proof-edition
+Content-Type: application/json
+
+{
+  "shelf": "reading-room",
+  "edition": "morning-edition",
+  "expected_generation": 0,
+  "rows": [
+    {
+      "operation": "upsert",
+      "scope": "published",
+      "starts": 10,
+      "until": 100,
+      "document": "bulletin-1",
+      "record": {
+        "heading": "第 31 期纸批合同附件",
+        "quotation": "纸批需 3 个样本，克重 94 至不足 108，厚度 95 至不足 120 微米。",
+        "press": "maple-print",
+        "title": "canal-journal",
+        "issue": "issue-31",
+        "lot": "linen-420",
+        "kind": "contract",
+        "details": {
+          "gsm": [
+            94,
+            108
+          ],
+          "caliper_um": [
+            95,
+            120
+          ],
+          "min_samples": 3,
+          "grade": "production-proof"
+        }
+      }
+    },
+    {
+      "operation": "upsert",
+      "scope": "published",
+      "starts": 10,
+      "until": 100,
+      "document": "bulletin-2",
+      "record": {
+        "heading": "第 3 次配对重测",
+        "quotation": "纸样 S1/S2/S3 的厚度逐项登记为 108、112、115 微米。",
+        "press": "maple-print",
+        "title": "canal-journal",
+        "issue": "issue-31",
+        "lot": "linen-420",
+        "kind": "measurement",
+        "details": {
+          "retest": 3,
+          "pairs": [
+            {
+              "sample": "S1",
+              "gsm": 98,
+              "caliper_um": 108
+            },
+            {
+              "sample": "S2",
+              "gsm": 101,
+              "caliper_um": 112
+            },
+            {
+              "sample": "S3",
+              "gsm": 100,
+              "caliper_um": 115
+            }
+          ]
+        }
+      }
+    },
+    {
+      "operation": "upsert",
+      "scope": "published",
+      "starts": 10,
+      "until": 100,
+      "document": "bulletin-3",
+      "record": {
+        "heading": "第 3 次签批",
+        "quotation": "版务审核人同意用于本刊生产印样。",
+        "press": "maple-print",
+        "title": "canal-journal",
+        "issue": "issue-31",
+        "lot": "linen-420",
+        "kind": "signoff",
+        "details": {
+          "retest": 3,
+          "grade": "production-proof",
+          "reviewer": "proof-editor"
+        }
+      }
+    },
+    {
+      "operation": "upsert",
+      "scope": "published",
+      "starts": 10,
+      "until": 100,
+      "document": "damaged-import",
+      "record": {
+        "heading": "第 31 期纸批合同附件",
+        "quotation": "纸批需 3 个样本，克重 94 至不足 108，厚度 95 至不足 120 微米。",
+        "press": "maple-print",
+        "title": "canal-journal",
+        "issue": "issue-31",
+        "lot": "linen-420",
+        "kind": "contract",
+        "details": {
+          "gsm": [
+            108,
+            94
+          ],
+          "caliper_um": [
+            95,
+            120
+          ],
+          "min_samples": 3,
+          "grade": "production-proof"
+        }
+      }
+    }
+  ]
+}
+
+###
+
+# 4. Expected HTTP 200
+POST {{base}}/v1/actions/stage-paper-proof-edition
+Content-Type: application/json
+
+{
+  "shelf": "reading-room",
+  "edition": "morning-edition",
+  "expected_generation": 0,
+  "rows": [
+    {
+      "operation": "upsert",
+      "scope": "published",
+      "starts": 10,
+      "until": 100,
+      "document": "bulletin-1",
+      "record": {
+        "heading": "第 31 期纸批合同附件",
+        "quotation": "纸批需 3 个样本，克重 94 至不足 108，厚度 95 至不足 120 微米。",
+        "press": "maple-print",
+        "title": "canal-journal",
+        "issue": "issue-31",
+        "lot": "linen-420",
+        "kind": "contract",
+        "details": {
+          "gsm": [
+            94,
+            108
+          ],
+          "caliper_um": [
+            95,
+            120
+          ],
+          "min_samples": 3,
+          "grade": "production-proof"
+        }
+      }
+    },
+    {
+      "operation": "upsert",
+      "scope": "published",
+      "starts": 10,
+      "until": 100,
+      "document": "bulletin-2",
+      "record": {
+        "heading": "第 3 次配对重测",
+        "quotation": "纸样 S1/S2/S3 的厚度逐项登记为 108、112、115 微米。",
+        "press": "maple-print",
+        "title": "canal-journal",
+        "issue": "issue-31",
+        "lot": "linen-420",
+        "kind": "measurement",
+        "details": {
+          "retest": 3,
+          "pairs": [
+            {
+              "sample": "S1",
+              "gsm": 98,
+              "caliper_um": 108
+            },
+            {
+              "sample": "S2",
+              "gsm": 101,
+              "caliper_um": 112
+            },
+            {
+              "sample": "S3",
+              "gsm": 100,
+              "caliper_um": 115
+            }
+          ]
+        }
+      }
+    },
+    {
+      "operation": "upsert",
+      "scope": "published",
+      "starts": 10,
+      "until": 100,
+      "document": "bulletin-3",
+      "record": {
+        "heading": "第 3 次签批",
+        "quotation": "版务审核人同意用于本刊生产印样。",
+        "press": "maple-print",
+        "title": "canal-journal",
+        "issue": "issue-31",
+        "lot": "linen-420",
+        "kind": "signoff",
+        "details": {
+          "retest": 3,
+          "grade": "production-proof",
+          "reviewer": "proof-editor"
+        }
+      }
+    },
+    {
+      "operation": "upsert",
+      "scope": "published",
+      "starts": 10,
+      "until": 100,
+      "document": "damaged-import",
+      "record": {
+        "heading": "第 31 期纸批合同附件",
+        "quotation": "纸批需 3 个样本，克重 94 至不足 108，厚度 95 至不足 120 微米。",
+        "press": "maple-print",
+        "title": "canal-journal",
+        "issue": "issue-31",
+        "lot": "linen-420",
+        "kind": "contract",
+        "details": {
+          "gsm": [
+            108,
+            94
+          ],
+          "caliper_um": [
+            95,
+            120
+          ],
+          "min_samples": 3,
+          "grade": "production-proof"
+        }
+      }
+    }
+  ]
+}
+
+###
+
+# 5. Expected HTTP 200
+POST {{base}}/v1/actions/publish-paper-proof-edition
+Content-Type: application/json
+
+{
+  "shelf": "reading-room",
+  "edition": "morning-edition",
+  "expected_generation": 0
+}
+
+###
+
+# 6. Expected HTTP 200
+POST {{base}}/v1/actions/decide-paper-equivalence
+Content-Type: application/json
+
+{
+  "shelf": "reading-room",
+  "actor": "lead-reader",
+  "channel": "production-desk",
+  "query": {
+    "words": "重测 克重 厚度",
+    "press": "maple-print",
+    "title": "canal-journal",
+    "issue": "issue-31",
+    "lot": "linen-420",
+    "requested_grade": "production-proof"
+  }
+}
