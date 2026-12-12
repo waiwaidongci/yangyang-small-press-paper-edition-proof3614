@@ -3,7 +3,7 @@ import json
 
 from ..codec import encode, payload_hash
 from ..errors import ServiceError
-from . import audiences, index, releases
+from . import audiences, index, releases, shifts
 
 
 def configure(db):
@@ -133,10 +133,23 @@ def issue(db, data):
     file, row = _copy(db, data)
     if row["status"] == "withdrawn":
         raise ServiceError(410, "copy_withdrawn", "This evidence copy has been withdrawn")
+    retried = row["status"] == "issued"
     _, current = _refresh(db, file, row["turn"])
+    if retried:
+        # Issuing an already issued copy is a retry: the same physical copy leaves
+        # the desk, so it never enters the shift ledger a second time.  A late
+        # corrected edition still stops stale copies from being re-issued.
+        if current["proof"] != row["proof"]:
+            raise ServiceError(410, "copy_stale", "The evidence proof no longer matches the live edition")
+        return _issued_view(file, row, current)
     if current["proof"] != row["proof"] or not current["decision"]["issuable"]:
         raise ServiceError(410, "copy_stale", "The evidence proof no longer matches the live edition")
+    shifts.record_issue(db, row["id"])
     db.execute("UPDATE evidence_copies SET status='issued' WHERE id=?", (row["id"],))
+    return _issued_view(file, row, current)
+
+
+def _issued_view(file, row, current):
     return {"copy": row["id"], "status": "issued", "edition": current["edition"], "decision": current["decision"],
             "citations": current["citations"], "receipt": payload_hash({"copy": row["id"], "proof": row["proof"]})}
 

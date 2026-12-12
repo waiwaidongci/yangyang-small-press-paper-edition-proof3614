@@ -1,5 +1,5 @@
 """Wire each guide's actions through the same transactional operator interface."""
-from . import audiences, decisions, desk, index, releases
+from . import audiences, decisions, desk, index, releases, shifts
 
 
 def configure(db):
@@ -7,6 +7,7 @@ def configure(db):
     audiences.configure(db)
     index.configure(db)
     desk.configure(db)
+    shifts.configure(db)
 
 
 def stage(db, data):
@@ -41,6 +42,33 @@ ACTIONS = {
     "prepare-evidence-copy": desk.prepare,
     "issue-evidence-copy": desk.issue,
     "withdraw-evidence-copy": desk.withdraw,
+    "open-receipt-shift": shifts.open_batch,
+    "close-receipt-shift": shifts.close_batch,
+    "reconcile-receipt-shift": shifts.reconcile_batch,
+    "file-settlement-statement": shifts.file_batch_statement,
+    "declare-settlement-quota": shifts.set_batch_quota,
+    "publish-shift-report": shifts.publish_batch_report,
+    "read-shift-report": shifts.read_batch_report,
+    "read-operation-book": shifts.read_operation_book,
+    "read-receipt-events": shifts.read_receipt_events,
+    "read-receipt-status": shifts.receipt_status,
+    "list-shift-reports": shifts.list_batch_reports,
+    "issue-receipt": shifts.issue_receipt,
+    "withdraw-receipt": shifts.withdraw_receipt,
+    "correct-receipt": shifts.correct_receipt,
+}
+# Short aliases keep the operation book convenient without changing behaviour.
+ACTIONS |= {
+    "open-shift": shifts.open_batch,
+    "close-shift": shifts.close_batch,
+    "reconcile-shift": shifts.reconcile_batch,
+    "file-statement": shifts.file_batch_statement,
+    "set-settlement-quota": shifts.set_batch_quota,
+    "read-report": shifts.read_batch_report,
+    "list-reports": shifts.list_batch_reports,
+    "operation-book": shifts.read_operation_book,
+    "receipt-events": shifts.read_receipt_events,
+    "receipt-status": shifts.receipt_status,
 }
 
 REPLAY_ACTIONS = set()

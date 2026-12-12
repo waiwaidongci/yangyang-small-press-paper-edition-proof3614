@@ -29,3 +29,20 @@
 | 23 | `issue-evidence-copy` | `status`、`edition` |
 | 24 | `revoke-audience` | `epoch` |
 | 25 | `read-current-evidence` | HTTP 403 |
+
+## 回执班次与班报
+
+以下步骤在完成上表第 5 步后执行，演示实发份数核对与保密班报。
+
+| 步骤 | 动作 | 核对字段 |
+| --- | --- | --- |
+| 1 | `open-receipt-shift` | `shift`、`receipts` |
+| 2 | `issue-receipt`（同号重试三次） | `replayed` |
+| 3 | `read-operation-book` | `issued_count`、逐号 `attempts` |
+| 4 | `withdraw-receipt` / `correct-receipt` | `counted`、`issued` |
+| 5 | `close-receipt-shift` | `status` |
+| 6 | `issue-receipt`（结班后新号） | HTTP 409 |
+| 7 | `file-settlement-statement`（双方分次送单） | `circled` |
+| 8 | `declare-settlement-quota`（双方各填本期至少张数） | `minimum` |
+| 9 | `publish-shift-report` | `statements`、`printer_settled`、`publisher_settled` |
+| 10 | `read-shift-report`（按班号、期号回读） | 同第 9 步 |

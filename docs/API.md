@@ -7,6 +7,13 @@
 | POST | /v1/actions/{action} | 执行 JSON 对象并返回 result 及 replayed |
 | GET | /v1/audit?limit=25 | 最近已提交动作，limit 可取 1–100 |
 
+回执班次相关的业务动作与其他动作一样经 `POST /v1/actions/{action}` 调用：
+`open-receipt-shift`、`close-receipt-shift`、`issue-receipt`、`withdraw-receipt`、
+`correct-receipt`、`read-operation-book`、`reconcile-receipt-shift`、
+`file-settlement-statement`、`declare-settlement-quota`、`publish-shift-report`、
+`read-shift-report`、`list-shift-reports`。`read-shift-report` 沿用 `register-audience`
+登记的渠道与角色权限。
+
 POST 请求使用 application/json 和固定 Content-Length，最多 256 KiB。错误返回
 `{"error":{"code":"…","message":"…"}}`。400 表示请求格式错误，404 表示路由或动作
 不存在，409 表示状态冲突，422 表示业务参数非法，503 表示暂时不可用。
